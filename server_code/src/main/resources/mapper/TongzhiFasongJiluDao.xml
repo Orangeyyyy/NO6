@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.TongzhiFasongJiluDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.TongzhiFasongJiluEntity" id="tongzhiFasongJiluMap">
+        <result property="tongzhiId" column="tongzhi_id"/>
+        <result property="tongzhibianhao" column="tongzhibianhao"/>
+        <result property="yonghuZhanghao" column="yonghu_zhanghao"/>
+        <result property="yonghuShouji" column="yonghu_shouji"/>
+        <result property="tongzhiLeixing" column="tongzhi_leixing"/>
+        <result property="fasongFangshi" column="fasong_fangshi"/>
+        <result property="fasongZhuangtai" column="fasong_zhuangtai"/>
+        <result property="shibaiYuanyin" column="shibai_yuanyin"/>
+        <result property="chongshiCishu" column="chongshi_cishu"/>
+        <result property="xiaciShishiShijian" column="xiaci_shishi_shijian"/>
+        <result property="fasongShijian" column="fasong_shijian"/>
+        <result property="jieshouZhuangtai" column="jieshou_zhuangtai"/>
+        <result property="yueduShijian" column="yuedu_shijian"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.TongzhiFasongJiluEntity" >
+
+		SELECT  tongzhi_fasong_jilu.* FROM tongzhi_fasong_jilu  tongzhi_fasong_jilu 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.TongzhiFasongJiluEntity" >
+		SELECT * FROM tongzhi_fasong_jilu  tongzhi_fasong_jilu <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+</mapper>
